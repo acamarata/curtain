@@ -45,6 +45,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     lazy var mcpServer = MCPServer(coordinator: coordinator)
 
     func applicationDidFinishLaunching(_ n: Notification) {
+        // Before anything else: a second copy exits here (see SingleInstance).
+        enforceSingleInstance()
+
         // Clean-shutdown marker check (T-P1-E08-03) — read and disarm FIRST, before
         // any other startup work (including installing the crash handlers below), so
         // this launch's own marker state starts fresh and a crash later in THIS

@@ -117,12 +117,9 @@ PLIST
 # loads this from Contents/Library/LaunchAgents. KeepAlive.SuccessfulExit=false
 # tells launchd to relaunch Curtain ONLY after an abnormal exit (non-zero exit
 # status, or death by signal) — a clean `NSApp.terminate` (exit 0) does not
-# trigger a relaunch. RunAtLoad is deliberately omitted: launch-at-login remains
-# solely LoginItem.swift's job via SMAppService.mainApp; this agent's only job is
-# crash supervision of an already-running process, so it must never itself start
-# the app at registration/login time (that would double-launch alongside
-# LoginItem). See AppSupervisor.swift for the registration call and the
-# SMAppService.agent-vs-companion-supervisor decision writeup.
+# trigger a relaunch. The SuccessfulExit key implies RunAtLoad, so launchd ALSO
+# starts this at every login. SingleInstance.swift handles that: one copy runs, the
+# agent-started one wins, and it exits again when "Open at login" is off.
 cat > "$APP/Contents/Library/LaunchAgents/$APP_ID.supervisor.plist" <<PLIST
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">

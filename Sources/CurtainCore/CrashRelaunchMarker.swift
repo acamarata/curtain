@@ -30,6 +30,9 @@ import Foundation
 public enum CrashRelaunchMarker {
     private static let key = "cleanShutdownMarker"
 
+    /// Read without disarming, for the checks that run before this launch takes over.
+    public static var lastExitWasClean: Bool { UserDefaults.standard.bool(forKey: key) }
+
     /// Call once, at the very start of `applicationDidFinishLaunching`, before any
     /// other startup work. Returns `true` if the marker was ABSENT (i.e. the previous
     /// run did not exit cleanly — crash, kill -9, force-quit, power loss), which is

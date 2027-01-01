@@ -6,8 +6,16 @@ All notable changes to Curtain are documented here. The format follows
 
 ## [Unreleased]
 
+## [2.3.1] - 2027-01-01
+
 ### Fixed
 
+- **No more second menu bar icon after login.** The "Open at login" item and the crash-relaunch
+  agent each started their own copy. Only one copy now runs: the agent-started one always wins, so
+  crash relaunch keeps working, and any other copy exits. Opening the app while it is already
+  running shows Settings. Covered by `SingleInstanceTests`.
+- **Turning "Open at login" off now works.** The crash-relaunch agent started Curtain at login
+  regardless of the setting.
 - **A quick connect-and-drop on port 5900 no longer locks the Mac.** A LAN port probe (a watchdog or
   scanner) that opened and closed a connection within a second counted as one session poll: Curtain
   covered every monitor, then ran the end actions (lock, display sleep) three seconds later. A
